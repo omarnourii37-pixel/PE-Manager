@@ -339,8 +339,11 @@ function App() {
   return (
     <div className="app-container">
       <aside className="sidebar">
-        <div className="logo" style={{ display: 'flex', justifyContent: 'center' }}>
-          <img src="/logo.png" alt="SRM-CS Logo" style={{ maxHeight: '80px', width: 'auto' }} />
+        <div className="logo" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', paddingBottom: '1rem', borderBottom: '1px solid var(--glass-border)' }}>
+          <img src="/srm-logo.png" alt="SRM Casablanca-Settat" style={{ maxHeight: '70px', width: 'auto', objectFit: 'contain' }} />
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Back-Office Khidmati</div>
+          </div>
         </div>
         <nav className="nav-links">
           <div className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`} onClick={() => setActiveTab('dashboard')}>
