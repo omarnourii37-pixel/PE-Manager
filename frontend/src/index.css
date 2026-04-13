@@ -1,32 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
+/* ===================== DESIGN TOKENS ===================== */
 :root {
   --primary: #00A3E0;
   --primary-glow: rgba(0, 163, 224, 0.4);
+  --secondary: #22C55E;
+  --tertiary: #F59E0B;
   --background: #F8FAFC;
-  --surface: rgba(255, 255, 255, 0.85);
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-alt: rgba(240, 248, 255, 0.8);
   --surface-light: #FFFFFF;
   --text-main: #0F172A;
   --text-muted: #64748B;
-  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
   --sidebar-bg: #FFFFFF;
+  --sidebar-width: 280px;
 }
 
 [data-theme='dark'] {
   --background: #020617;
   --surface: rgba(30, 41, 59, 0.7);
+  --surface-alt: rgba(15, 23, 42, 0.9);
   --surface-light: #1E293B;
   --text-main: #F1F5F9;
   --text-muted: #94A3B8;
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   --sidebar-bg: #0F172A;
 }
 
+/* ===================== RESET ===================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Outfit', -apple-system, sans-serif;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -36,16 +45,15 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-image:
-    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
-    radial-gradient(at 50% 0%, rgba(34, 197, 94, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.35) 0%, transparent 60%);
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.25) 0%, transparent 60%);
   background-attachment: fixed;
 }
-a {
-  color: inherit;
-  text-decoration: none;
-}
 
-ul {
-  list-style: none;
-}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
