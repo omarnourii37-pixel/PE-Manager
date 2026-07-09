@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import org.springframework.lang.NonNull;
 
 @RestController
 @RequestMapping("/api/pe")
@@ -32,7 +33,7 @@ public class PEController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PE> getById(@PathVariable Long id) {
+    public ResponseEntity<PE> getById(@NonNull @PathVariable Long id) {
         PE pe = peService.getPEById(id);
         return pe != null ? ResponseEntity.ok(pe) : ResponseEntity.notFound().build();
     }
@@ -42,14 +43,20 @@ public class PEController {
         return peService.createPE(pe);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<PE> update(@NonNull @PathVariable Long id, @RequestBody PE pe) {
+        PE updated = peService.updatePE(id, pe);
+        return updated != null ? ResponseEntity.ok(updated) : ResponseEntity.notFound().build();
+    }
+
     @PutMapping("/{id}/status")
-    public ResponseEntity<PE> updateStatus(@PathVariable Long id, @RequestParam String status, @RequestParam(required = false) String motifRejet) {
+    public ResponseEntity<PE> updateStatus(@NonNull @PathVariable Long id, @RequestParam String status, @RequestParam(required = false) String motifRejet) {
         PE pe = peService.updatePEStatus(id, status, motifRejet);
         return pe != null ? ResponseEntity.ok(pe) : ResponseEntity.notFound().build();
     }
 
     @PostMapping("/{id}/documents")
-    public ResponseEntity<Document> uploadDocument(@PathVariable Long id, @RequestParam("file") MultipartFile file, @RequestParam("type") String type) {
+    public ResponseEntity<Document> uploadDocument(@NonNull @PathVariable Long id, @RequestParam("file") MultipartFile file, @RequestParam("type") String type) {
         PE pe = peService.getPEById(id);
         if (pe == null) {
             return ResponseEntity.notFound().build();
@@ -68,7 +75,7 @@ public class PEController {
     }
 
     @GetMapping("/{id}/documents")
-    public ResponseEntity<List<Document>> getDocuments(@PathVariable Long id) {
+    public ResponseEntity<List<Document>> getDocuments(@NonNull @PathVariable Long id) {
         return ResponseEntity.ok(documentRepository.findByPeId(id));
     }
 }

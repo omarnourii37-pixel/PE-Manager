@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.lang.NonNull;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +29,7 @@ public class FactureController {
     }
 
     @PostMapping("/{id}/upload-signed")
-    public ResponseEntity<Facture> uploadSignedFacture(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+    public ResponseEntity<Facture> uploadSignedFacture(@NonNull @PathVariable Long id, @RequestParam("file") MultipartFile file) {
         Optional<Facture> fOpt = factureRepository.findById(id);
         if (fOpt.isPresent()) {
             Facture facture = fOpt.get();

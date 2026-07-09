@@ -8,6 +8,7 @@ import com.khidmati.api.repository.FacturierRepository;
 import com.khidmati.api.repository.AuditLogRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.lang.NonNull;
 
 import java.util.List;
 
@@ -31,12 +32,12 @@ public class AdminController {
     }
 
     @PostMapping("/users")
-    public User createUser(@RequestBody User user) {
+    public User createUser(@NonNull @RequestBody User user) {
         return userRepository.save(user);
     }
 
     @DeleteMapping("/users/{id}")
-    public void deleteUser(@PathVariable Long id) {
+    public void deleteUser(@NonNull @PathVariable Long id) {
         userRepository.deleteById(id);
     }
 
@@ -46,12 +47,12 @@ public class AdminController {
     }
 
     @PostMapping("/facturiers")
-    public Facturier createFacturier(@RequestBody Facturier facturier) {
+    public Facturier createFacturier(@NonNull @RequestBody Facturier facturier) {
         return facturierRepository.save(facturier);
     }
 
     @DeleteMapping("/facturiers/{id}")
-    public void deleteFacturier(@PathVariable Long id) {
+    public void deleteFacturier(@NonNull @PathVariable Long id) {
         facturierRepository.deleteById(id);
     }
 

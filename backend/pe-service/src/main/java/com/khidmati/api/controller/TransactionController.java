@@ -5,6 +5,7 @@ import com.khidmati.api.repository.TransactionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.lang.NonNull;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,7 +24,7 @@ public class TransactionController {
     }
 
     @PutMapping("/{id}/cancel")
-    public ResponseEntity<Transaction> requestCancellation(@PathVariable Long id, @RequestParam String motif) {
+    public ResponseEntity<Transaction> requestCancellation(@NonNull @PathVariable Long id, @RequestParam String motif) {
         Optional<Transaction> trOpt = transactionRepository.findById(id);
         if (trOpt.isPresent()) {
             Transaction tr = trOpt.get();

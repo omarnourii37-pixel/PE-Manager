@@ -8,6 +8,7 @@ import com.khidmati.api.repository.AuditLogRepository;
 import com.khidmati.api.repository.PERepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.lang.NonNull;
 import java.util.List;
 
 @Service
@@ -26,7 +27,7 @@ public class PEService {
         return peRepository.findAll();
     }
 
-    public PE getPEById(Long id) {
+    public PE getPEById(@NonNull Long id) {
         return peRepository.findById(id).orElse(null);
     }
 
@@ -40,7 +41,46 @@ public class PEService {
         return saved;
     }
 
-    public PE updatePEStatus(Long id, String status, String motifRejet) {
+    public PE updatePE(@NonNull Long id, PE peDetails) {
+        PE pe = getPEById(id);
+        if (pe != null) {
+            // Update all basic fields
+            if (peDetails.getNomPrenom() != null) pe.setNomPrenom(peDetails.getNomPrenom());
+            if (peDetails.getAdresse() != null) pe.setAdresse(peDetails.getAdresse());
+            if (peDetails.getTelephone() != null) pe.setTelephone(peDetails.getTelephone());
+            if (peDetails.getCoordonneesGps() != null) pe.setCoordonneesGps(peDetails.getCoordonneesGps());
+            if (peDetails.getSuperficie() != null) pe.setSuperficie(peDetails.getSuperficie());
+            if (peDetails.getDp() != null) pe.setDp(peDetails.getDp());
+            
+            // Update workflow fields
+            if (peDetails.getTypePE() != null) pe.setTypePE(peDetails.getTypePE());
+            if (peDetails.getStatutJuridique() != null) pe.setStatutJuridique(peDetails.getStatutJuridique());
+            if (peDetails.getIce() != null) pe.setIce(peDetails.getIce());
+            if (peDetails.getRc() != null) pe.setRc(peDetails.getRc());
+            if (peDetails.getIdFiscal() != null) pe.setIdFiscal(peDetails.getIdFiscal());
+            if (peDetails.getPatente() != null) pe.setPatente(peDetails.getPatente());
+            
+            // Update technical SI fields
+            if (peDetails.getTerminalId() != null) pe.setTerminalId(peDetails.getTerminalId());
+            if (peDetails.getActivationKey() != null) pe.setActivationKey(peDetails.getActivationKey());
+            if (peDetails.getConfigProfile() != null) pe.setConfigProfile(peDetails.getConfigProfile());
+            if (peDetails.getIpAddress() != null) pe.setIpAddress(peDetails.getIpAddress());
+            if (peDetails.getInstallerName() != null) pe.setInstallerName(peDetails.getInstallerName());
+            if (peDetails.getInstallationDate() != null) pe.setInstallationDate(peDetails.getInstallationDate());
+            if (peDetails.getSerialNumber() != null) pe.setSerialNumber(peDetails.getSerialNumber());
+            if (peDetails.getContractDate() != null) pe.setContractDate(peDetails.getContractDate());
+            if (peDetails.getActivationCode() != null) pe.setActivationCode(peDetails.getActivationCode());
+            if (peDetails.getProvisionRef() != null) pe.setProvisionRef(peDetails.getProvisionRef());
+            
+            if (peDetails.getSoldeProvision() != null) pe.setSoldeProvision(peDetails.getSoldeProvision());
+
+            auditLogRepository.save(new AuditLog("Mise à jour des informations pour le dossier #" + id, "System"));
+            return peRepository.save(pe);
+        }
+        return null;
+    }
+
+    public PE updatePEStatus(@NonNull Long id, String status, String motifRejet) {
         PE pe = getPEById(id);
         if (pe != null) {
             String oldStatus = pe.getStatut();
