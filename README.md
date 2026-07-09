@@ -156,4 +156,3 @@ mvn package -DskipTests
 
 ---
 
-*Version 1.0 — Avril 2026*
